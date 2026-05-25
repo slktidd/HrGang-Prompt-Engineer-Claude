@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "HrGang Prompt Engineer для Claude",
+  "version": "1.2",
+  "description": "Интеллектуальное сжатие и генерация скиллов для Claude с экономией токенов.",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

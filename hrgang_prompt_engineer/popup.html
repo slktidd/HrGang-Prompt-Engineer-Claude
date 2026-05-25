@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { width: 380px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 15px; background-color: #f9fafb; color: #111827; }
+    h3 { margin: 0 0 12px 0; color: #1e3a8a; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
+    .version { font-size: 10px; color: #9ca3af; font-weight: normal; }
+    .section { margin-bottom: 12px; }
+    label { font-size: 11px; font-weight: 600; color: #4b5563; display: block; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+    input[type="password"], textarea, select { width: 100%; box-sizing: border-box; border: 1px solid #d1d5db; border-radius: 6px; padding: 8px; font-size: 13px; background-color: #fff; }
+    input[type="password"]:focus, textarea:focus, select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,0.1); }
+    .btn { width: 100%; background-color: #2563eb; color: white; border: none; padding: 10px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .btn:hover { background-color: #1d4ed8; }
+    .btn:disabled { background-color: #9ca3af; cursor: not-allowed; }
+    .result-box { background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px; font-size: 12px; font-family: monospace; white-space: pre-wrap; max-height: 180px; overflow-y: auto; margin-top: 6px; color: #374151; }
+    .copy-btn { background-color: #10b981; margin-top: 6px; }
+    .copy-btn:hover { background-color: #059669; }
+    .status { font-size: 11px; font-weight: 500; margin-top: 6px; padding: 4px 0; }
+    .status.error { color: #dc2626; }
+    .status.warning { color: #d97706; }
+    .status.success { color: #16a34a; }
+    .recommendation-tag { display: inline-block; background-color: #e0f2fe; color: #0369a1; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <h3>HrGang Prompt Engineer <span class="version">v1.2 для Claude</span></h3>
+  <div class="section">
+    <label for="apiKey">Gemini API Key:</label>
+    <input type="password" id="apiKey" placeholder="Вставьте ключ для ИИ или оставьте пустым для шаблона...">
+  </div>
+  <div class="section">
+    <label for="promptType">Режим генерации:</label>
+    <select id="promptType">
+      <option value="auto">🤖 Авто-подбор (ИИ решит: Промпт или Скилл)</option>
+      <option value="standard">📄 Строго Обычный промпт (Markdown)</option>
+      <option value="skill">⚙️ Строго Скилл для Claude (XML-модуль)</option>
+    </select>
+  </div>
+  <div class="section">
+    <label for="userInput">Ваш сырой запрос:</label>
+    <textarea id="userInput" rows="4" placeholder="Например: мне нужен бот, который проверяет резюме на соответствие вакансии..."></textarea>
+  </div>
+  <button id="processBtn" class="btn">Инжиниринг промпта</button>
+  <div id="status" class="status"></div>
+  <div class="section" id="resultContainer" style="display: none;">
+    <div id="aiRecommendation" class="recommendation-tag" style="display: none;"></div>
+    <label>Готовый инженерный промпт для Claude:</label>
+    <div id="output" class="result-box"></div>
+    <button id="copyBtn" class="btn copy-btn">Копировать в буфер</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
